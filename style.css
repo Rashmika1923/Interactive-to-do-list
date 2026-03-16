@@ -1,0 +1,404 @@
+/* =============================================
+   RESET & ROOT VARIABLES
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #0e0e10;
+  --surface:   #1a1a1e;
+  --surface2:  #242428;
+  --border:    #2a2a2e;
+  --border-hv: #3a3a3e;
+  --accent:    #e8ff47;
+  --accent-hv: #d4eb2e;
+  --accent2:   #ff6b35;
+  --text:      #f0f0f0;
+  --muted:     #888888;
+  --done-bg:   #1e1e22;
+  --radius:    14px;
+  --font:      'Syne', sans-serif;
+  --mono:      'DM Mono', monospace;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(232, 255, 71, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 60%);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  margin-bottom: 36px;
+  animation: fadeDown 0.5s ease both;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
+/* =============================================
+   STATS
+   ============================================= */
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  animation: fadeDown 0.5s 0.08s ease both;
+}
+
+.stat {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--mono);
+  margin-top: 4px;
+}
+
+/* =============================================
+   INPUT ROW
+   ============================================= */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  animation: fadeDown 0.5s 0.14s ease both;
+}
+
+#taskInput {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#taskInput::placeholder {
+  color: var(--muted);
+}
+
+#taskInput:focus {
+  border-color: var(--accent);
+}
+
+#taskInput.error {
+  border-color: var(--accent2);
+}
+
+#addBtn {
+  width: 52px;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#addBtn:hover {
+  background: var(--accent-hv);
+  transform: scale(1.06);
+}
+
+#addBtn:active {
+  transform: scale(0.97);
+}
+
+/* =============================================
+   FILTER BUTTONS
+   ============================================= */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  animation: fadeDown 0.5s 0.18s ease both;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover:not(.active) {
+  border-color: #555;
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 500;
+}
+
+/* =============================================
+   TASK LIST
+   ============================================= */
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeDown 0.5s 0.22s ease both;
+}
+
+/* Single task card */
+.task-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  transition: border-color 0.2s, opacity 0.3s;
+  animation: slideIn 0.3s ease both;
+}
+
+.task-item:hover {
+  border-color: var(--border-hv);
+}
+
+.task-item.done {
+  opacity: 0.5;
+  background: var(--done-bg);
+}
+
+/* Circular checkbox */
+.check-btn {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 2px solid #444;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.check-btn:hover {
+  border-color: var(--accent);
+}
+
+.task-item.done .check-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-icon {
+  display: none;
+  width: 12px;
+  height: 10px;
+}
+
+.task-item.done .check-icon {
+  display: block;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.2s;
+  word-break: break-word;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Date stamp */
+.task-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Delete button */
+.del-btn {
+  background: none;
+  border: none;
+  color: #444;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
+}
+
+.del-btn:hover {
+  color: var(--accent2);
+  background: rgba(255, 107, 53, 0.12);
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty {
+  display: none;
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+/* =============================================
+   BOTTOM BAR
+   ============================================= */
+.bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  animation: fadeDown 0.5s 0.26s ease both;
+}
+
+#clearBtn {
+  background: none;
+  border: none;
+  color: var(--accent2);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#clearBtn:hover {
+  opacity: 0.7;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.pop {
+  animation: pop 0.25s ease;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  .stats {
+    gap: 8px;
+  }
+  .stat {
+    padding: 10px 8px;
+  }
+  .task-date {
+    display: none;
+  }
+}
